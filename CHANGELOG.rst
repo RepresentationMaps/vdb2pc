@@ -2,8 +2,8 @@
 Changelog for package vdb2pc
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.2.1 (2025-10-10)
+------------------
 * Merge branch 'fix/ament_auto_headers_install_dst' into 'main'
   Fix ament_auto warning about headers install destination
   See merge request interaction/vdb2pc!3
