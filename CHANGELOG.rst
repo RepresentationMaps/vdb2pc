@@ -2,6 +2,14 @@
 Changelog for package vdb2pc
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge branch 'fix/ament_auto_headers_install_dst' into 'main'
+  Fix ament_auto warning about headers install destination
+  See merge request interaction/vdb2pc!3
+* Fix ament_auto warning about headers install destination
+* Contributors: Noel Jimenez, lorenzoferrini
+
 0.2.0 (2025-06-26)
 ------------------
 * it's linting over everything
