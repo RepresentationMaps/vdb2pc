@@ -4,7 +4,7 @@
   <name>vdb2pc</name>
   <version>0.2.1</version>
   <description>Utilities to transform vdb grids into pointclouds</description>
-  <maintainer email="lorenzo.ferrini@pal-robotics.com">Anon Ymous</maintainer>
+  <maintainer email="lorenzo.ferrini@pal-robotics.com">Lorenzo Ferrini</maintainer>
   <license>LGPL-3.0-only</license>
 
   <buildtool_depend>ament_cmake_auto</buildtool_depend>
@@ -17,7 +17,6 @@
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
   <depend>pcl_conversions</depend>
-  <depend>pcl_ros</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
