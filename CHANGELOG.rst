@@ -10,6 +10,22 @@ Changelog for package vdb2pc
 * Fix ament_auto warning about headers install destination
 * Contributors: Noel Jimenez, lorenzoferrini
 
+Forthcoming
+-----------
+* mark CMakeLists compatible with CMake up to 3.14
+* compat with jazzy
+  - avoid CMake conflict with TBB
+  - depend on libopenvdb instead of specific libopenvdb8.2
+  - USE_SCOPED_HEADERS
+* removed pcl_ros dependency
+* 0.2.1
+* generated CHANGELOG
+* Merge branch 'fix/ament_auto_headers_install_dst' into 'main'
+  Fix ament_auto warning about headers install destination
+  See merge request interaction/vdb2pc!3
+* Fix ament_auto warning about headers install destination
+* Contributors: Lorenzo Ferrini, Noel Jimenez, Séverin Lemaignan, lorenzoferrini
+
 0.2.0 (2025-06-26)
 ------------------
 * it's linting over everything
