@@ -10,8 +10,8 @@ Changelog for package vdb2pc
 * Fix ament_auto warning about headers install destination
 * Contributors: Noel Jimenez, lorenzoferrini
 
-Forthcoming
------------
+0.2.2 (2026-08-26)
+------------------
 * mark CMakeLists compatible with CMake up to 3.14
 * compat with jazzy
   - avoid CMake conflict with TBB
