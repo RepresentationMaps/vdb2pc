@@ -85,6 +85,11 @@ public:
 
   void publish(T & grid)
   {
+    // Lazy: converting a large grid (a million voxels) costs far more than
+    // the rest of a mapping cycle; skip it when nobody listens.
+    if (pc_publisher_->get_subscription_count() == 0) {
+      return;
+    }
     pcl::PointCloud<pcl::PointXYZI> point_cloud;
     sensor_msgs::msg::PointCloud2 point_cloud_msg;
 
@@ -92,7 +97,19 @@ public:
     point_cloud.height = 1;
     point_cloud.width = point_cloud.size();
 
-    pcl::toROSMsg(point_cloud, point_cloud_msg);
+    if (point_cloud.empty()) {
+      // pcl::toROSMsg indexes data[0] of an empty buffer for padded point
+      // types (abort with _GLIBCXX_ASSERTIONS): build the empty cloud's
+      // layout from a one-point cloud instead.
+      pcl::PointCloud<pcl::PointXYZI> one;
+      one.push_back(pcl::PointXYZI());
+      pcl::toROSMsg(one, point_cloud_msg);
+      point_cloud_msg.data.clear();
+      point_cloud_msg.width = 0;
+      point_cloud_msg.row_step = 0;
+    } else {
+      pcl::toROSMsg(point_cloud, point_cloud_msg);
+    }
 
     point_cloud_msg.header.stamp = node_handler_->now();
     point_cloud_msg.header.frame_id = reference_frame_;
