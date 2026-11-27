@@ -10,6 +10,18 @@ Changelog for package vdb2pc
 * Fix ament_auto warning about headers install destination
 * Contributors: Noel Jimenez, lorenzoferrini
 
+Forthcoming
+-----------
+* VDB2PCPublisher: skip conversion without subscribers; empty grids
+  - publish() converted the whole grid to a PointCloud2 on every call, even
+  with nobody listening: for remap_manager (a million voxels at 2 cm, 20 Hz)
+  that was most of its CPU, starving its executor.
+  - An empty grid reached pcl::toROSMsg, which indexes data[0] of the empty
+  buffer for padded point types: abort under _GLIBCXX_ASSERTIONS. Publish a
+  valid empty cloud instead.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Séverin Lemaignan
+
 0.2.2 (2026-08-26)
 ------------------
 * mark CMakeLists compatible with CMake up to 3.14
